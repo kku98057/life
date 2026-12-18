@@ -1,39 +1,47 @@
 'use strict'
 // 이름을 확정할 때만 새 생을 뽑는다. 이전 버전에서 저장한 생은 진행 상태를 그대로 둔다.
-function naming(){
-  const initial=state.run?.seed.주인공||'남성'
-  spread('naming',portrait('stop',{주인공:initial}),
+function naming(resumeRun=null){
+  const initial=resumeRun?.seed.주인공
+  const replacing=state.run&&!resumeRun
+  spread('naming',initial?portrait('stop',resumeRun.seed):'cover',
     '<div class="eyebrow">제 '+(state.books.length+1)+'권</div>'+
     '<h2><label for="my-name">이번 생의 이름은?</label></h2>'+
     '<form id="naming"><div class="name-entry"><input id="my-name" placeholder="이름을 적어 주세요" maxlength="12" autocomplete="off" required>'+
     '<button type="button" id="roll" aria-label="랜덤 이름">'+
     icon('M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M8 8h.3M16 8h.3M12 12h.3M8 16h.3M16 16h.3')+'랜덤</button></div>'+
-    '<fieldset class="appearance"><legend>주인공</legend>'+
-    ['남성','여성'].map(x=>'<label><input type="radio" name="hero" value="'+x+'" '+(x===initial?'checked':'')+'>'+x+'</label>').join('')+
+    '<fieldset class="appearance"><legend>성별</legend>'+
+    ['남성','여성'].map(x=>'<label><input type="radio" required name="hero" value="'+x+'" '+(x===initial?'checked':'')+'>'+x+'</label>').join('')+
     '</fieldset>'+
-    '<button id="begin" class="act primary" disabled><span>'+(state.run?'이어서 살기':'첫 장을 펼친다')+'</span>'+arrow+'</button></form>',[])
-  const input=$('#my-name')
-  input.oninput=()=>{$('#begin').disabled=!input.value.trim()}
-  input.value=state.run?.name||''
-  input.oninput()
-  const form=$('#naming')
+    '<button id="begin" class="act primary" disabled><span>'+(resumeRun?'이어서 살기':replacing?'새 생을 시작한다':'첫 장을 펼친다')+'</span>'+arrow+'</button></form>',[])
+  const input=$('#my-name'),form=$('#naming')
+  input.value=resumeRun?.name||''
+  function validate(){
+    $('#begin').disabled=!input.value.trim()||!form.elements.hero.value
+  }
+  input.oninput=validate
+  validate()
   form.onchange=e=>{
     if(e.target.name!=='hero')return
+    validate()
     const art=portrait('stop',{주인공:form.elements.hero.value})
     const img=$('.print img')
     img.src=imagePath(art)
     img.alt=artTitles[art]
   }
-  $('#roll').onclick=()=>{input.value=randomName(input.value);input.oninput()}
+  $('#roll').onclick=()=>{input.value=randomName(input.value);validate()}
   form.onsubmit=e=>{
     e.preventDefault()
     const name=input.value.trim()
-    if(!name||mode!=='naming')return
     const hero=form.elements.hero.value
-    if(state.run){
-      state.run.name=name
-      state.run.seed.주인공=hero
-    }else state.run=birth(state.books,name,hero)
+    if(!name||!hero||mode!=='naming')return
+    if(resumeRun){
+      resumeRun.name=name
+      resumeRun.seed.주인공=hero
+    }else{
+      if(replacing&&!confirm('새 생을 시작하면 지금 진행 중인 생은 다시 이어갈 수 없습니다. 서재에 완성된 책은 그대로 남습니다.\n\n처음부터 시작할까요?'))return
+      state.run=birth(state.books,name,hero)
+      state.final=null
+    }
     save();scene()
   }
   if(matchMedia('(pointer:fine)').matches) input.focus({preventScroll:true})

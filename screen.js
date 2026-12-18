@@ -92,8 +92,10 @@ function spread(page,art,content,buttons){
 function home(){
   silence()
   const again=state.run||state.final!==null
-  const label=again?'이어 하기':state.books.length?'다시 태어나기':'태어나기'
-  spread('home',portrait('stop',state.run?.seed||state.books.at(-1)),star+'<h1>이번 생은<br>어땠나요?</h1>',[[label,start,true]])
+  const actions=again
+    ?[['처음부터 하기',()=>naming()],['이어 하기',start,true]]
+    :[[state.books.length?'다시 태어나기':'태어나기',start,true]]
+  spread('home',portrait('stop',state.run?.seed||state.books.at(-1)),star+'<h1>이번 생은<br>어땠나요?</h1>',actions)
   if(state.run?.name){
     const now=current(state.run)
     $('h1').insertAdjacentHTML('afterend','<p class="detail">'+escaped(state.run.name)+' · '+(now.age?now.age+'살':'태어난 날')+'</p>')
@@ -105,7 +107,7 @@ function home(){
 back.onclick=home
 function start(){
   if(state.final!==null)return ending()
-  if(!state.run?.name||!state.run.seed.주인공)return naming()
+  if(!state.run?.name||!state.run.seed.주인공)return naming(state.run)
   scene()
 }
 function scene(){
@@ -153,7 +155,7 @@ function ending(){
   const next=()=>{state.final++;save();ending()}
   const close=()=>{state.final=null;save();home()}
   spread('ending',line?.art||(done?b.art:'river'),'<div class="eyebrow">'+heading+'</div>'+body,
-    done?[['다시 태어나기',()=>{state.final=null;save();start()},true],['이대로 잠들기',close]]:
+    done?[['다시 태어나기',()=>naming(),true],['이대로 잠들기',close]]:
     [[n===0?'지나온 날들':n===pages.length?'책 덮기':'계속',next,true]])
   theme()
   if(n>0)play(foley,'page',.24)
