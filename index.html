@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f0">
+<title>이번 생은 어땠나요?</title>
+<link rel="stylesheet" href="life.css">
+<script defer src="story.js"></script>
+<script defer src="art.js"></script>
+<script defer src="life.js"></script>
+<script defer src="screen.js"></script>
+</head>
+<body>
+<header>
+<button id="back"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>처음으로</button>
+<div id="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 9q8-1 14 5 6-6 14-5v16q-7-2-14 3-7-5-14-3zM16 14v14M16 1v7M12.5 4.5h7"/></svg>인생 한 권</div>
+<button id="sound" aria-label="소리 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg><span>소리 켜짐</span></button>
+</header>
+<main id="main"></main>
+<div id="notice" role="status" hidden><span></span><button id="retry">다시 저장</button></div>
+<noscript>이 게임은 자바스크립트를 켜야 실행할 수 있습니다.</noscript>
+</body>
+</html>
