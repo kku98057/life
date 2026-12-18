@@ -1,22 +1,39 @@
 'use strict'
-// 이름을 확정할 때만 새 생을 뽑는다. 이전 버전에서 저장한 생은 이름만 붙인다.
+// 이름을 확정할 때만 새 생을 뽑는다. 이전 버전에서 저장한 생은 진행 상태를 그대로 둔다.
 function naming(){
-  spread('naming','cover',
+  const initial=state.run?.seed.주인공||'남성'
+  spread('naming',portrait('stop',{주인공:initial}),
     '<div class="eyebrow">제 '+(state.books.length+1)+'권</div>'+
     '<h2><label for="my-name">이번 생의 이름은?</label></h2>'+
     '<form id="naming"><div class="name-entry"><input id="my-name" placeholder="이름을 적어 주세요" maxlength="12" autocomplete="off" required>'+
     '<button type="button" id="roll" aria-label="랜덤 이름">'+
     icon('M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M8 8h.3M16 8h.3M12 12h.3M8 16h.3M16 16h.3')+'랜덤</button></div>'+
+    '<fieldset class="appearance"><legend>주인공</legend>'+
+    ['남성','여성'].map(x=>'<label><input type="radio" name="hero" value="'+x+'" '+(x===initial?'checked':'')+'>'+x+'</label>').join('')+
+    '</fieldset>'+
     '<button id="begin" class="act primary" disabled><span>'+(state.run?'이어서 살기':'첫 장을 펼친다')+'</span>'+arrow+'</button></form>',[])
   const input=$('#my-name')
   input.oninput=()=>{$('#begin').disabled=!input.value.trim()}
+  input.value=state.run?.name||''
+  input.oninput()
+  const form=$('#naming')
+  form.onchange=e=>{
+    if(e.target.name!=='hero')return
+    const art=portrait('stop',{주인공:form.elements.hero.value})
+    const img=$('.print img')
+    img.src=imagePath(art)
+    img.alt=artTitles[art]
+  }
   $('#roll').onclick=()=>{input.value=randomName(input.value);input.oninput()}
-  $('#naming').onsubmit=e=>{
+  form.onsubmit=e=>{
     e.preventDefault()
     const name=input.value.trim()
     if(!name||mode!=='naming')return
-    if(state.run)state.run.name=name
-    else state.run=birth(state.books,name)
+    const hero=form.elements.hero.value
+    if(state.run){
+      state.run.name=name
+      state.run.seed.주인공=hero
+    }else state.run=birth(state.books,name,hero)
     save();scene()
   }
   if(matchMedia('(pointer:fine)').matches) input.focus({preventScroll:true})
@@ -166,12 +183,12 @@ function bindMoment(id,s,run){
   if(id==='05')mist()
   if(id==='09')paperField(run,'dream','내가 꿈꾸는 하루','한 줄로 남겨도 좋아요')
   if(id==='21'){
-    if(s['05']==='입양')compare(s['20']==='수술'?'last-walk':'friends','empty-bench')
+    if(s['05']==='입양')compare(portrait(s['20']==='수술'?'last-walk':'friends',s),'empty-bench')
     else compare('bus','ticket')
   }
   if(id==='32')sketchpad(run)
   if(id==='42')melody(run)
-  if(id==='46')compare(picture('기억',s),'hill')
+  if(id==='46')compare(picture('기억',s),portrait('hill',s))
   if(id==='57')paperField(run,'letter','편지 끝에 남길 한마디','다시 읽을 나에게, 혹은 누군가에게')
   const key=({'16':'dream','37':'sketch','38':'dream','56':'sketch','59':'letter'})[id]
   if(key) $('.actions').insertAdjacentHTML('beforebegin',memory(key,run[key]))

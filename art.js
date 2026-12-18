@@ -6,6 +6,19 @@ office:'나의 첫 책상',meal:'적당히, 한 숟갈',alley:'동그라미 안�
 nine:'아홉 번째 생일',six:'여섯 개의 불빛','boy-nine':'아들과 아홉 개의 초','boy-six':'여섯 번째 생일',slice:'내 몫의 한 조각',flour:'밀가루가 묻은 코','boy-flour':'둘이 만든 케이크',
 snow:'첫 발자국',cinema:'마지막 상영',height:'문틀의 키 자국',hill:'계단 위에서',letter:'부치지 않은 편지',shelf:'동네의 작은 서가',
 return:'잠깐만, 같이 불자','boy-return':'한 번 더, 함께',apron:'이번엔 내가 할게','boy-apron':'먼저 꺼낸 앞치마','map-home':'여기까지 왔다',river:'노을이 닿는 곳',cover:'한 권의 생',rebirth:'다시 만난 눈매'}
+// 주인공은 그림만 바꾼다. 기존 성별 값은 자녀에게만 쓰인다.
+const characterArt=new Set([
+  'rebirth','door','stop','lunch',
+  'map','friends','sea','umbrella',
+  'last-walk','train','alley','wallet',
+  'nine','six','boy-nine','boy-six',
+  'flour','boy-flour','hill','map-home',
+  'return','boy-return','apron','boy-apron'
+])
+for(const id of characterArt)artTitles['woman-'+id]=artTitles[id]+' · 여주인공'
+function portrait(id,s){
+  return s?.주인공==='여성'&&characterArt.has(id)?'woman-'+id:id
+}
 const tracks={'a-place-for-two':'두 사람의 자리','the-same-words':'다시 들은 말',rain:'비 내리는 길',key:'열쇠',bus:'버스 문',breath:'촛불을 끄는 숨',page:'책장 넘기는 소리'}
 function picture(id,s) {
   const dog=s['05']==='입양',boy=s.성별==='아들'?'boy-':''
@@ -36,5 +49,5 @@ function picture(id,s) {
     '53':s['53']==='지금'&&s.행선==='숲'?'river':'letter','54':s['54']==='근교'?'river':'letter',상자:old,'55':'first','56':s.책==='기증'?'shelf':book,
     '57':'letter',응답:reply,'58':reply,'59':'letter','60':s['60']==='어린날'?old:'cover',여백:s['60']==='어린날'?old:'cover',늦봄:season,아침:'cover'
   }
-  return art[id]||'table'
+  return portrait(art[id]||'table',s)
 }

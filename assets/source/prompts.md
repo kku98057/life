@@ -145,3 +145,46 @@ TOP LEFT: first snow in a hilly Korean alley, a single trail of crisp footprints
 TOP RIGHT: the old shabby single screen neighborhood movie theatre, seen outside across an empty street. Soft glowing lit marquee, entirely blank. Scattered leaves blowing along the road. Empty cinema facade, glorious silver clouds. No readable signage, no text.
 BOTTOM LEFT: close, interior. Very humble peaceful Korean home. A fourth birthday cake with precisely four slender lit candles glowing on one plate, low on a wooden dining table. A curtain with hints of hills and telephone poles outside. Solely cake and soft light. No people, no other objects on table.
 BOTTOM RIGHT: Father and adult son at the father's 76th birthday in same apartment and characters as reference bottom right, elderly Korean man full white hair LEFT, son grown up age 42 short dark hair and pale shirt RIGHT. Father leans forward puckering to blow single candle on a white frosted birthday cake, his grown-up son with a big joyful smile and a palm up to playfully say wait. No mixing bowls, no aprons. Just two adult men.
+
+
+## 여성 주인공 원화
+
+기존 남성 주인공의 장면 네 장을 왼쪽 위부터 행 순서로 붙여 참조 이미지로 사용했다. OpenAI 내장 이미지 생성 도구로 아래 공통 지시와 각 모음의 개별 지시를 함께 전달했다. 파일명 앞에 `woman-`을 붙여 저장했다. 자녀의 성별을 나타내는 기존 `boy-` 표기는 그대로 유지했다.
+
+Use case: precise-object-edit. Edit the supplied 2x2 game atlas to make the female protagonist variant of this same Korean life story. Return a SINGLE 1536x1024 landscape 3:2 image, exactly four equal edge-to-edge 3:2 panels, straight cuts exactly halfway horizontally and vertically. No gutters, borders, text or symbols. Preserve original framing, all props, backgrounds, numeric counts, lighting, poses and feeling, restrained grayscale black-and-white Korean pixel art, sharp square dithered clusters. Keep all subjects in their original panels. Change only the specified characters.
+
+### woman-child.png
+
+참조 순서　rebirth / door / stop / lunch
+
+Same little Korean GIRL in every scene, straight dark chin-length bob with bangs, a single tiny white barrette by her temple, gentle expressive features. TOP LEFT change ONLY the little child on left blowing out the FOUR candles into this 4-year-old girl. Keep her adult mother on right with the star clip. TOP RIGHT same 5-year-old girl in striped pajamas at door. BOTTOM LEFT same 7-year-old girl in coat with umbrella looking at the black eared puppy in the rain. BOTTOM RIGHT same 8-year-old girl with bob and bangs holding her lunch tray, same school and students behind.
+
+### woman-youth.png
+
+참조 순서　map / friends / sea / umbrella
+
+TOP LEFT replace boy with a young Korean schoolgirl aged nine, straight dark chin-length bob, bangs, tiny white hair barrette. Same map and satchel. TOP RIGHT make the standing student on the left this girl aged thirteen with straight shoulder length hair and barrette, school shirt and pleated skirt, holding leash. Her companion on right is now a boy her age with short dark hair and school slacks kneeling to untangle the leash. Keep the dog. BOTTOM LEFT same girl alone overlooking the sea, straight shoulder length black hair and school skirt. BOTTOM RIGHT two students. On the LEFT is this girl aged 16 with a low dark ponytail. On RIGHT is a short-haired boy her age. Both wear school uniforms; leave the folded umbrella between them.
+
+### woman-journey.png
+
+참조 순서　last-walk / train / alley / wallet
+
+TOP LEFT, TOP RIGHT and BOTTOM LEFT: replace each young man with the same young Korean woman aged 20-26, soft slender frame, dark shoulder-length hair in a low ponytail held by a pale narrow ribbon, same clothes fitted to her. Preserve the dog sitting beside her on the bench at sunset, the train, and her hand holding the map in the alley respectively. BOTTOM RIGHT keep father's hands and wallet, replace just the boy in the tiny photograph with a laughing 7-year-old girl with dark bob and little white barrette.
+
+### woman-birthday.png
+
+참조 순서　nine / six / boy-nine / boy-six
+
+Across all four panels change ONLY the adult father on left to the SAME Korean MOTHER aged 43 with dark hair tied in a low ponytail, side bangs and a light blouse. Same gentle smile and raised hand. Preserve exact cake and child in each: TOP LEFT daughter with star clip, NINE separate lit candles in one row. TOP RIGHT daughter with star clip, SIX candles in one row. BOTTOM LEFT son with short hair in striped shirt, NINE candles. BOTTOM RIGHT son with short hair in striped shirt, SIX candles. Keep each exact flame count from source. Preserve the children and cakes.
+
+### woman-kitchen.png
+
+참조 순서　flour / boy-flour / hill / map-home
+
+TOP ROW replace each adult man on left by same Korean mother aged 44 with dark hair in a low ponytail, wispy side bangs and light blouse under dark apron, flour on nose, laughing. Preserve daughter on right in TOP LEFT. Preserve son on right in TOP RIGHT. BOTTOM LEFT replace man with a Korean woman aged 54 with graying dark hair in a low ponytail, light longer coat, looking out over hillside. BOTTOM RIGHT change elderly man to a Korean woman aged 76 with silver hair tied in a low loose bun, fine round spectacles and soft knit cardigan, same map at the table.
+
+### woman-later.png
+
+참조 순서　return / boy-return / apron / boy-apron
+
+All four panels: change ONLY the elderly father on LEFT of each frame to the SAME elderly 76-year-old Korean MOTHER with white silver hair tied back in a soft low bun, gentle kind wrinkled face, soft dark knit cardigan over round collar blouse. In top row she is blowing on single candle. In bottom row she is smiling at her grown child who is holding a mixing bowl. Keep daughter with bob hair and star clip in left column, son in right column, exactly as original. Emotional homecoming. Match the scene exactly.

@@ -11,9 +11,9 @@ function randomName(previous){
   const candidates=firstNames.filter(name=>name!==previous.trim())
   return candidates[Math.floor(Math.random()*candidates.length)]
 }
-function birth(books,name='') {
+function birth(books,name='',주인공='남성') {
   const last=books.at(-1)
-  const seed={}
+  const seed={주인공}
   for (const [k,items] of Object.entries(story.seeds)){
     if(k==='전생') seed[k]=last?.legacy||'없음'
     else if(k==='계절') seed[k]=pick(items.filter(([v])=>!books.slice(-2).some(b=>b.season===v)))
@@ -76,6 +76,6 @@ function remember(run,number) {
   const pictures={시작:'first',흔적:s['21']==='목줄'?'collar':s['21']==='나무'?'empty-bench':'ticket',
     직업끝:s.직업끝==='지갑'?'wallet':'office',친구끝:'meal',책끝:s.책==='기증'?'shelf':'cover',
     사랑끝:s.사랑끝==='졸업'?'school':'table',먼길:s.먼길==='미완'?'letter':'river',돌아옴:picture('응답',s)}
-  const all=order.filter(k=>lines[k]).map((k,i)=>({text:lines[k],age:ages[k],art:pictures[k],show:i<5})).sort((a,b)=>a.age-b.age)
-  return {number,notes:run.notes,name:run.name||'',dream:run.dream,sketch:run.sketch,letter:run.letter,season:s.계절,age:run.death,art,child,loves,breaks,all,legacy:s.계승}
+  const all=order.filter(k=>lines[k]).map((k,i)=>({text:lines[k],age:ages[k],art:portrait(pictures[k],s),show:i<5})).sort((a,b)=>a.age-b.age)
+  return {number,주인공:s.주인공,notes:run.notes,name:run.name||'',dream:run.dream,sketch:run.sketch,letter:run.letter,season:s.계절,age:run.death,art:portrait(art,s),child,loves,breaks,all,legacy:s.계승}
 }

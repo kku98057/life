@@ -93,7 +93,7 @@ function home(){
   silence()
   const again=state.run||state.final!==null
   const label=again?'이어 하기':state.books.length?'다시 태어나기':'태어나기'
-  spread('home','stop',star+'<h1>이번 생은<br>어땠나요?</h1>',[[label,start,true]])
+  spread('home',portrait('stop',state.run?.seed||state.books.at(-1)),star+'<h1>이번 생은<br>어땠나요?</h1>',[[label,start,true]])
   if(state.run?.name){
     const now=current(state.run)
     $('h1').insertAdjacentHTML('afterend','<p class="detail">'+escaped(state.run.name)+' · '+(now.age?now.age+'살':'태어난 날')+'</p>')
@@ -105,7 +105,7 @@ function home(){
 back.onclick=home
 function start(){
   if(state.final!==null)return ending()
-  if(!state.run?.name)return naming()
+  if(!state.run?.name||!state.run.seed.주인공)return naming()
   scene()
 }
 function scene(){
@@ -136,8 +136,9 @@ function scene(){
   if(id==='52'&&options.length)replay(run,$('.actions'))
   theme()
   foley.pause()
-  const cue=({'stop':'rain','empty-bench':'rain',bus:'bus',collar:'key',alley:'key',rebirth:'breath',return:'breath','boy-return':'breath',pages:'page',shelf:'page',cover:'page'})[art]
-  if(cue&&(!answered||['bus','collar','pages'].includes(art)))play(foley,cue,.33)
+  const baseArt=art.replace(/^woman-/,'')
+  const cue=({'stop':'rain','empty-bench':'rain',bus:'bus',collar:'key',alley:'key',rebirth:'breath',return:'breath','boy-return':'breath',pages:'page',shelf:'page',cover:'page'})[baseArt]
+  if(cue&&(!answered||['bus','collar','pages'].includes(baseArt)))play(foley,cue,.33)
 }
 function stats(book){
   return '<p class="detail">교제 '+book.loves+'번　·　이별 '+book.breaks+'번　·　자녀 '+(book.child?1:0)+'명</p>'
