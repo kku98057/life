@@ -188,3 +188,16 @@ TOP ROW replace each adult man on left by same Korean mother aged 44 with dark h
 참조 순서　return / boy-return / apron / boy-apron
 
 All four panels: change ONLY the elderly father on LEFT of each frame to the SAME elderly 76-year-old Korean MOTHER with white silver hair tied back in a soft low bun, gentle kind wrinkled face, soft dark knit cardigan over round collar blouse. In top row she is blowing on single candle. In bottom row she is smiling at her grown child who is holding a mixing bowl. Keep daughter with bob hair and star clip in left column, son in right column, exactly as original. Emotional homecoming. Match the scene exactly.
+
+
+## workplaces.png
+
+참조 원화　office.png
+
+왼쪽 위부터 행 순서　bakery / gym / lab / studio
+
+Use case: illustration-story. Create ONE 1536x1024 landscape 3:2 production game atlas. Four equal edge-to-edge rectangular 3:2 stills in a strict 2 by 2 grid, two hard straight cuts exactly halfway horizontally and vertically. NO borders or gutters. Use the attached office picture ONLY as visual style reference. Make FOUR DIFFERENT work places in the same Korean hillside town. Pure grayscale black and white crisp pixel art, restrained 9-value dithered hand placed clusters, deliberate square pixels and stepped edges, rich blacks and radiant sun rays, atmospheric depth, beautiful quiet nostalgic Korean slice of life. Warmly inhabited intimate spaces like the minute before a new shift starts, no people. Avoid any writing, legible characters, signs, numbers, logos, screens with text, captions, interface or watermarks.
+TOP LEFT: a tiny Korean neighborhood bakery at daybreak viewed from behind the counter, several metal trays with golden (in grayscale) sweet rolls, wrapped loaves, tongs, folded striped apron and low morning light through the glass storefront and hills behind.
+TOP RIGHT: empty indoor sports gymnasium closeup on a basketball, gym whistle on its lanyard and gym instructor's clipboard resting on a wooden bench in foreground. Basketball hoop, varnished court, late afternoon sun streaming through tall side windows, long shadows.
+BOTTOM LEFT: a plant researcher's lab bench with a microscope and tiny plants in pots, a detailed enlarged leaf sketch in open field notebook, glass jars, tall bright windows overlook the old sloped roofs.
+BOTTOM RIGHT: a professional illustrator's drawing studio. White light on angled drawing desk, a large whimsical unfinished watercolor landscape of Korean village rooftops on paper, ceramic mug of slender paintbrushes, ink bottle, pinned up small art prints and late light through the window.

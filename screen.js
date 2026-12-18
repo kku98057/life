@@ -112,13 +112,16 @@ function start(){
 }
 function scene(){
   const run=state.run
-  const {s,end,id,i,age,body,options,answered}=current(run)
+  const now=current(run)
+  const {s,end,i,age,answered}=now
   if(end){
     state.books.push(remember(run,state.books.length+1))
     state.run=null;state.final=0;save()
     return ending()
   }
-  const art=picture(id,s)
+  const life=ledger(run,s,age,i)
+  const {id,body,options}=life.prompt||now
+  const art=life.prompt?.art||picture(id,s)
   let tag=age?age+'살':'태어난 날'
   if(id==='인연')tag+='　·　엄마 '+run.mother
   if((id==='34'&&s['33']==='곧')||(id==='가족'&&s.가족==='늦게')||(['생일','응답'].includes(id)&&s.가족!=='없음'))tag+='　·　'+s.성별+' '+run.child
@@ -132,6 +135,7 @@ function scene(){
     run.answers[id]=o.value;save();scene()
   }]):[['계속',advance,true]]
   spread('life',art,'<div class="eyebrow">'+escaped(tag)+'</div><p class="narrative">'+escaped(body)+'</p>',buttons)
+  bindLife(life,id,options,s)
   syncPace()
   if(options.length) bindMoment(id,s,run)
   else readAtOwnPace(body,advance)
@@ -157,6 +161,7 @@ function ending(){
   spread('ending',line?.art||(done?b.art:'river'),'<div class="eyebrow">'+heading+'</div>'+body,
     done?[['다시 태어나기',()=>naming(),true],['이대로 잠들기',close]]:
     [[n===0?'지나온 날들':n===pages.length?'책 덮기':'계속',next,true]])
+  if(done&&b.life)bindLife(b.life)
   theme()
   if(n>0)play(foley,'page',.24)
 }
@@ -170,6 +175,7 @@ function shelf(){
         (b.name?'<p>'+b.age+'살에 생을 마쳤습니다.</p>':'')+stats(b)+keepsakes(b)+
         b.all.map(l=>'<p><small>'+l.age+'살</small>'+escaped(l.text)+'</p>').join('')+
         '<button id="library" class="act">서재로 돌아가기'+arrow+'</button></article>')
+      if(b.life)bindLife(b.life)
       replay(b,$('#library'))
       $('#library').onclick=()=>{silence();shelf()};theme()
     }
@@ -207,7 +213,7 @@ function gallery(idx){
   }
 }
 document.addEventListener('keydown',e=>{
-  if(e.isComposing)return
+  if(e.isComposing||$('#ledger[open]'))return
   if(e.key==='Escape'&&mode!=='home')home()
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return
   if(e.repeat&&['Enter',' '].includes(e.key))e.preventDefault()

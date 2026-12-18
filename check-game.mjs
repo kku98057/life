@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const load=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8')
-const api=Function(['story.js','art.js','life.js'].map(load).join('\n')+'\nreturn {birth,randomName,current,match,remember,artTitles,picture,chapters,finale,tracks}')()
-const {birth,randomName,current,match,remember,artTitles,picture,chapters,finale,tracks}=api
+const api=Function(['story.js','art.js','life.js','living.js'].map(load).join('\n')+'\nreturn {birth,randomName,current,match,remember,artTitles,picture,chapters,finale,tracks,ledger,budget,salary}')()
+const {birth,randomName,current,match,remember,artTitles,picture,chapters,finale,tracks,ledger,budget,salary}=api
 let seed=9
 Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296)
 let books=[],rows=new Set(),hits=new Set(),arts=new Set(),ages=new Set()
@@ -14,6 +14,7 @@ function checkArt(id,s){
   arts.add(female)
   return male
 }
+const picks=new Set(),jobs=new Set()
 for(let n=0;n<2400;n++){
   const before=seed
   const run=birth(books,'  나무  ')
@@ -29,6 +30,18 @@ for(let n=0;n<2400;n++){
   const s={...run.seed}
   for(const c of chapters){
     if(c.age>run.death){s[c.id]='미정';continue}
+    if(['15','27','32','38','46'].includes(c.id)){
+      const l=ledger(run,s,c.age,chapters.indexOf(c))
+      assert(l.prompt)
+      const unlocked=l.prompt.options.filter(o=>!o.need)
+      assert(unlocked.length>=(c.id==='38'?1:2))
+      const choice=unlocked[Math.floor(n/7)%unlocked.length]
+      run.answers[l.prompt.id]=choice.value
+      picks.add(choice.value)
+      const updated=ledger(run,s,c.age,chapters.indexOf(c))
+      assert(!updated.prompt)
+      assert(updated.cash>=0||!['보증금','연수','매입'].includes(choice.value))
+    }
     const r=match(c,s)
     assert.equal(match(c,{...s,주인공:'여성'}),r)
     rows.add(r)
@@ -51,6 +64,20 @@ for(let n=0;n<2400;n++){
   const other=remember({...run,seed:female.seed},n+1)
   const variant=id=>artTitles['woman-'+id]?'woman-'+id:id
   assert.deepEqual(other,{...b,주인공:'여성',art:variant(b.art),all:b.all.map(l=>({...l,art:variant(l.art)}))})
+  const l=b.life
+  if(l.job)jobs.add(l.job)
+  assert.equal(l.age,run.death)
+  assert.equal(l.cash,l.history.reduce((sum,e)=>sum+e.amount,0))
+  assert.equal(l.history.filter(e=>e.title==='첫 월급').length,Number(s.봉급==='보관'||l.age>=24))
+  assert.equal(!!l.retired,l.age>=65)
+  assert.equal(l.years,Math.max(0,Math.min(65,l.age)-(s.봉급==='보관'?19:24)))
+  if(l.owned)assert(l.rent===0&&l.deposit===0)
+  if(run.answers.주거==='관리'&&!l.owned)assert.equal(l.rent,l.age>=32?65:55)
+  if(run.answers.후반==='단축'&&s['51']==='계속')assert.equal(l.hours,.8)
+  if(s['20']==='수술')assert.equal(l.jar,0)
+  if(n<80)assert.deepEqual(l,ledger(run,current(run).s,run.death,chapters.length))
+  assert(Number.isInteger(budget(l).net))
+  assert(Object.values(l.skills).every(n=>n>=0&&n<=100))
   assert.equal(b.name,'나무')
   for(const field of ['dream','letter','sketch','notes'])assert.deepEqual(b[field],run[field])
   for(const c of finale)rows.add(match(c,s))
@@ -64,6 +91,9 @@ for(let n=0;n<2400;n++){
 for(const k of Object.keys(artTitles))assert(fs.existsSync(new URL('./assets/art/'+k+'.png',import.meta.url)))
 for(const k of Object.keys(tracks))assert(fs.existsSync(new URL('./assets/audio/'+k+'.wav',import.meta.url)))
 console.log({runs:books.length,ages:ages.size,seen:rows.size,choices:hits.size,pictures:arts.size,unused:Object.keys(artTitles).filter(k=>!arts.has(k))})
+console.log('생활 선택',picks.size,'직종',jobs.size)
+assert.equal(jobs.size,7)
+assert.equal(picks.size,15)
 assert.equal(arts.size,Object.keys(artTitles).length)
 assert.equal(rows.size,289)
 assert.equal(hits.size,253)

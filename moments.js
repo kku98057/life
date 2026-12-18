@@ -65,7 +65,7 @@ function syncPace(){
   if(!reading)return
   const button=main.querySelector('.act')
   button.classList.remove('reading')
-  if(!enabled||document.hidden)return
+  if(!enabled||document.hidden||$('#ledger[open]'))return
   button.style.setProperty('--duration',reading.ms+'ms')
   void button.offsetWidth
   button.classList.add('reading')
