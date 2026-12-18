@@ -6,7 +6,12 @@ function pick(items) {
   for (const [v,w] of items) if((n-=w)<0) return v
   return items.at(-1)[0]
 }
-function birth(books) {
+const firstNames=['하늘','선우','우주','은호','정민','지우','도윤','한결','민재','온유','지안','수현','태오','지호','건우','시우','새봄','도하','가람','해솔','유빈','준서','한빛','연우']
+function randomName(previous){
+  const candidates=firstNames.filter(name=>name!==previous.trim())
+  return candidates[Math.floor(Math.random()*candidates.length)]
+}
+function birth(books,name='') {
   const last=books.at(-1)
   const seed={}
   for (const [k,items] of Object.entries(story.seeds)){
@@ -18,7 +23,7 @@ function birth(books) {
     [[[23,33],5],[[34,49],10],[[50,64],15],[[65,75],20],[[76,81],20],[[82,89],30]]
   const [lo,hi]=pick(ranges)
   const odd=books.length%2===0
-  return {seed,death:lo+Math.floor(Math.random()*(1+hi-lo)),at:0,answers:{},
+  return {name:name.trim(),seed,death:lo+Math.floor(Math.random()*(1+hi-lo)),at:0,answers:{},
     mother:seed.전생==='없음'?(odd?'지영':'혜진'):last.child,
     child:seed.성별==='딸'?(odd?'소담':'은유'):'준'}
 }
@@ -72,6 +77,5 @@ function remember(run,number) {
     직업끝:s.직업끝==='지갑'?'wallet':'office',친구끝:'meal',책끝:s.책==='기증'?'shelf':'cover',
     사랑끝:s.사랑끝==='졸업'?'school':'table',먼길:s.먼길==='미완'?'letter':'river',돌아옴:picture('응답',s)}
   const all=order.filter(k=>lines[k]).map((k,i)=>({text:lines[k],age:ages[k],art:pictures[k],show:i<5})).sort((a,b)=>a.age-b.age)
-  return {number,season:s.계절,age:run.death,art,child,loves,breaks,all,legacy:s.계승}
+  return {number,notes:run.notes,name:run.name||'',dream:run.dream,sketch:run.sketch,letter:run.letter,season:s.계절,age:run.death,art,child,loves,breaks,all,legacy:s.계승}
 }
-

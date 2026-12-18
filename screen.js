@@ -40,7 +40,7 @@ function play(a,name,gain,loop=false){
   a.dataset.track=name;a.src=src(name);a.loop=loop;a.volume=gain
   a.play().catch(()=>{})
 }
-function silence(){for(const a of [piano,foley,listen])a.pause()}
+function silence(){stopChimes();for(const a of [piano,foley,listen])a.pause()}
 function theme(){
   const reprise=mode==='ending'||mode==='book'||(mode==='life' && (current(state.run).age>=76||(state.run.seed.전생!=='없음'&&current(state.run).age===4)))
   const file=reprise?'the-same-words':'a-place-for-two'
@@ -68,6 +68,8 @@ function turn(callback){
   callback()
 }
 function display(page,html){
+  stopReading()
+  $('#pace').hidden=page!=='life'
   mode=page
   back.hidden=page==='home';$('#brand').hidden=!back.hidden
   main.className=page
@@ -92,6 +94,10 @@ function home(){
   const again=state.run||state.final!==null
   const label=again?'이어 하기':state.books.length?'다시 태어나기':'태어나기'
   spread('home','stop',star+'<h1>이번 생은<br>어땠나요?</h1>',[[label,start,true]])
+  if(state.run?.name){
+    const now=current(state.run)
+    $('h1').insertAdjacentHTML('afterend','<p class="detail">'+escaped(state.run.name)+' · '+(now.age?now.age+'살':'태어난 날')+'</p>')
+  }
   $('.text').insertAdjacentHTML('beforeend','<div class="tools"><button id="shelf">'+icon('M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14')+'지난 생의 서재</button><button id="gallery">'+icon('M3 4h18v16H3zM3 16l6-6 4 4 2-2 6 6M16 8h1')+'그림과 음악</button></div>')
   $('#shelf').onclick=shelf
   $('#gallery').onclick=()=>gallery(0)
@@ -99,8 +105,8 @@ function home(){
 back.onclick=home
 function start(){
   if(state.final!==null)return ending()
-  if(!state.run)state.run=birth(state.books)
-  save();scene()
+  if(!state.run?.name)return naming()
+  scene()
 }
 function scene(){
   const run=state.run
@@ -118,10 +124,16 @@ function scene(){
     const partner=s['44']==='윤'?'윤':s['25']==='하진'?'하진':s['19']==='유지'?(s['15']==='여름'?'여름':'서진'):''
     if(partner && !(id==='53'&&['사진','혼자'].includes(s['44'])) && (s['44']==='윤'||!['결별','이혼'].includes(s['35'])))tag+='　·　'+partner
   }
+  tag=run.name+'　·　'+tag
+  const advance=()=>{run.at=i+1;save();scene()}
   const buttons=options.length?options.map(o=>[o.label,()=>{
     run.answers[id]=o.value;save();scene()
-  }]):[['계속',()=>{run.at=i+1;save();scene()},true]]
+  }]):[['계속',advance,true]]
   spread('life',art,'<div class="eyebrow">'+escaped(tag)+'</div><p class="narrative">'+escaped(body)+'</p>',buttons)
+  syncPace()
+  if(options.length) bindMoment(id,s,run)
+  else readAtOwnPace(body,advance)
+  if(id==='52'&&options.length)replay(run,$('.actions'))
   theme()
   foley.pause()
   const cue=({'stop':'rain','empty-bench':'rain',bus:'bus',collar:'key',alley:'key',rebirth:'breath',return:'breath','boy-return':'breath',pages:'page',shelf:'page',cover:'page'})[art]
@@ -135,12 +147,12 @@ function ending(){
   const pages=b.all.filter(line=>line.show)
   const line=pages[n-1]
   const done=n>pages.length
-  const heading=done?'한 권의 생':line?line.age+'살의 기억':'마지막 페이지'
+  const heading=(b.name?escaped(b.name)+'　·　':'')+(done?'한 권의 생':line?line.age+'살의 기억':'마지막 페이지')
   const body=done?'<h2>이번 생은 어땠나요?</h2>'+stats(b):'<p class="narrative">'+(line?escaped(line.text):b.age+'살에 생을 마쳤습니다.')+'</p>'
   const next=()=>{state.final++;save();ending()}
   const close=()=>{state.final=null;save();home()}
   spread('ending',line?.art||(done?b.art:'river'),'<div class="eyebrow">'+heading+'</div>'+body,
-    done?[['다시 태어나기',()=>{state.final=null;start()},true],['이대로 잠들기',close]]:
+    done?[['다시 태어나기',()=>{state.final=null;save();start()},true],['이대로 잠들기',close]]:
     [[n===0?'지나온 날들':n===pages.length?'책 덮기':'계속',next,true]])
   theme()
   if(n>0)play(foley,'page',.24)
@@ -149,11 +161,13 @@ function shelf(){
   display('shelf','<section class="collection"><h2>지난 생의 서재</h2>'+(state.books.length?'<div class="cards"></div>':imageTag('shelf')+'<p class="narrative">한 생을 마치면 이곳에 책 한 권이 남습니다.</p>')+'</section>')
   ;[...state.books].reverse().forEach(b=>{
     const btn=document.createElement('button')
-    btn.innerHTML=imageTag(b.art,true)+'<strong>제 '+b.number+'권</strong><span>'+b.age+'살에 마친 생</span>'
+    btn.innerHTML=imageTag(b.art,true)+'<strong>제 '+b.number+'권'+(b.name?' · '+escaped(b.name):'')+'</strong><span>'+b.age+'살에 마친 생</span>'
     btn.onclick=()=>{
-      display('book','<article class="entry"><h2>제 '+b.number+'권 · '+b.age+'살에 마친 생</h2>'+imageTag(b.art)+stats(b)+
+      display('book','<article class="entry"><h2>제 '+b.number+'권 · '+(b.name?escaped(b.name)+'의 생':b.age+'살에 마친 생')+'</h2>'+imageTag(b.art)+
+        (b.name?'<p>'+b.age+'살에 생을 마쳤습니다.</p>':'')+stats(b)+keepsakes(b)+
         b.all.map(l=>'<p><small>'+l.age+'살</small>'+escaped(l.text)+'</p>').join('')+
         '<button id="library" class="act">서재로 돌아가기'+arrow+'</button></article>')
+      replay(b,$('#library'))
       $('#library').onclick=()=>{silence();shelf()};theme()
     }
     $('.cards').append(btn)
@@ -190,9 +204,11 @@ function gallery(idx){
   }
 }
 document.addEventListener('keydown',e=>{
+  if(e.isComposing)return
   if(e.key==='Escape'&&mode!=='home')home()
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return
   if(e.repeat&&['Enter',' '].includes(e.key))e.preventDefault()
   if(mode==='gallery'&&e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))gallery(position+(e.key==='ArrowLeft'?-1:1))
 })
+$('#pace').onclick=()=>{state.auto=state.auto===false;save();syncPace()}
 volume();home()
-

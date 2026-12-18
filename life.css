@@ -104,3 +104,62 @@ main:focus{outline:none}
   header{gap:10px}#brand,#sound,#back{min-width:0}
 }
 
+/* 이름과 읽기 속도 */
+#pace{margin-left:auto;margin-right:24px}
+#pace:before{content:'';width:0;height:0;border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+#pace[aria-pressed="false"]:before{width:4px;height:10px;border:solid currentColor;border-width:0 2px}
+.reading{position:relative;overflow:hidden}
+.reading:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:#e7bd87;transform-origin:left;animation:read var(--duration) linear}
+@keyframes read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.name-entry{display:flex;align-items:stretch;gap:10px;margin:30px 0 14px}
+.name-entry input,.note input{min-width:0;width:100%;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 4px;border-radius:0}
+.name-entry input{font-size:1.2rem;font-family:var(--book)}
+input:focus-visible,canvas:focus-visible,.melody:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#roll{padding:0 15px;border:1px solid var(--line);flex:none;border-radius:3px}
+#roll svg{width:20px}
+.note,.sketch,.memory{display:block;margin-top:20px;font-size:.92rem;color:var(--gray)}
+.note input{display:block;font-size:1rem;color:var(--ink)}
+.sketch>div{display:flex;align-items:center;justify-content:space-between}
+.sketch button{min-width:54px;color:var(--accent)}
+.sketch canvas,.memory img{display:block;width:100%;aspect-ratio:54/17;max-height:none;border:1px solid var(--line);background:#fffdf7;touch-action:none}
+.sketch canvas{cursor:crosshair;background:repeating-linear-gradient(#fffdf7 0px 23px,#eae6da 23px 24px)}
+.memory{border-left:2px solid #c7a785;padding-left:14px;font:1.08rem/1.65 var(--book);color:var(--ink);overflow-wrap:anywhere}
+.memory small{display:block;font: .84rem var(--ui);color:var(--accent);margin-bottom:8px}
+.replay{margin-top:14px;color:var(--accent);font-size:1rem}
+.eyebrow{overflow-wrap:anywhere}
+.eyebrow:after{flex:none}
+.surface{position:absolute;inset:8px;overflow:hidden}
+.hint{font-size:.92rem;color:var(--gray);text-align:center;margin-top:14px}
+.objects{display:grid;grid-template-columns:repeat(3,1fr)}
+.object{position:relative;align-items:end;padding-bottom:4%;border:2px solid transparent;outline-offset:-5px!important}
+.object span{display:block;background:var(--ink);color:white;font-size:.94rem;padding:4px 13px;border-radius:2px;box-shadow:0 2px 8px #0003}
+.object:hover,.object:focus-visible{background:#fff3;border-color:white}
+.object:hover span,.object:focus-visible span{background:#fffdf7;color:var(--ink)}
+.mist canvas,.melody{width:100%;height:100%;touch-action:none;cursor:grab}
+.melody{width:auto;height:auto;cursor:crosshair}
+.mist{transition:opacity .8s}
+.clear{opacity:0;pointer-events:none}
+.compare{--cut:74%}
+.compare img,.compare .then,.compare input{position:absolute;inset:0;height:100%;width:100%;margin:0}
+.compare .then{clip-path:inset(0 0 0 var(--cut))}
+.compare input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid var(--accent)}
+.divider{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:var(--paper);box-shadow:0 0 5px #2228}
+.divider:after{content:'↔';display:grid;place-items:center;background:var(--paper);width:42px;height:42px;position:absolute;top:50%;border-radius:50%;font:24px var(--ui);transform:translate(-50%,-50%);box-shadow:0 1px 10px #1113}
+.melody i{position:absolute;border:2px solid #fff;border-radius:50%;width:26px;height:26px;transform:translate(-50%,-50%);box-shadow:0 0 20px #fff;background:#fff6;animation:ripple .9s ease-out forwards}
+@keyframes ripple{to{transform:translate(-50%,-50%) scale(3.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.melody i,.reading:after{animation:none}.reading:after{width:0}.mist{transition:none}}
+@media(max-width:930px) and (orientation:portrait),(max-width:740px){
+  .surface{inset:5px}
+  .name-entry{margin-top:20px}
+  .hint{margin-top:9px;font-size:.84rem}
+  .object span{font-size:.8rem;padding:2px 8px}
+  .note,.sketch,.memory{margin-top:12px}
+}
+@media(max-width:550px){
+  #pace{margin-right:6px}
+  header button{gap:5px;font-size:.82rem}
+  header:has(#pace:not([hidden])) #sound span{display:none}
+  #sound{min-width:44px}
+  .eyebrow:after{display:none}
+}

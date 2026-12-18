@@ -1,13 +1,14 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const load=name=>fs.readFileSync(new URL(name,import.meta.url),'utf8')
-const api=Function(['story.js','art.js','life.js'].map(load).join('\n')+'\nreturn {birth,current,match,remember,artTitles,picture,chapters,finale,tracks}')()
-const {birth,current,match,remember,artTitles,picture,chapters,finale,tracks}=api
+const api=Function(['story.js','art.js','life.js'].map(load).join('\n')+'\nreturn {birth,randomName,current,match,remember,artTitles,picture,chapters,finale,tracks}')()
+const {birth,randomName,current,match,remember,artTitles,picture,chapters,finale,tracks}=api
 let seed=9
 Math.random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296)
 let books=[],rows=new Set(),hits=new Set(),arts=new Set(),ages=new Set()
 for(let n=0;n<2400;n++){
-  const run=birth(books)
+  const run=birth(books,'  나무  ')
+  if(!n)Object.assign(run,{dream:'꿈',letter:'편지',sketch:'그림',notes:[3,1,4]})
   if(!n||books.at(-1).age<50)assert(run.death>=76)
   assert.equal(run.seed.전생,books.at(-1)?.legacy||'없음')
   assert(!books.slice(-2).some(b=>b.season===run.seed.계절))
@@ -35,6 +36,8 @@ for(let n=0;n<2400;n++){
   }
   run.at=chapters.length
   const b=remember(run,n+1)
+  assert.equal(b.name,'나무')
+  for(const field of ['dream','letter','sketch','notes'])assert.deepEqual(b[field],run[field])
   for(const c of finale)rows.add(match(c,s))
   assert.equal(Boolean(b.child),s['34']==='자장가'||s['34']==='이야기'||s.가족==='늦게')
   assert.equal(b.legacy!=='없음',!!b.child&&s.성별==='딸')
@@ -48,3 +51,9 @@ for(const k of Object.keys(tracks))assert(fs.existsSync(new URL('./assets/audio/
 console.log({runs:books.length,ages:ages.size,seen:rows.size,choices:hits.size,pictures:arts.size,unused:Object.keys(artTitles).filter(k=>!arts.has(k))})
 assert.equal(rows.size,289)
 assert.equal(hits.size,253)
+let previous=''
+for(let i=0;i<100;i++){
+  const name=randomName(previous)
+  assert(name.trim()&&name!==previous)
+  previous=name
+}
